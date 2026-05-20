@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 5: Work, Energy, and Power End of Unit Test</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+        
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: #fcfcfd;
+        }
+        
+        .timer-accent { 
+            font-family: 'JetBrains Mono', monospace; 
+        }
+
+        .question-box {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .question-box:focus-within {
+            border-color: #3b82f6;
+            box-shadow: 0 4px 20px -2px rgba(59, 130, 246, 0.1);
+        }
+
+        textarea {
+            resize: none;
+            min-height: 80px;
+        }
+
+        .solution-block {
+            display: none;
+        }
+
+        .submitted .solution-block {
+            display: block;
+        }
+
+        .physics-diagram {
+            background-color: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.75rem;
+        }
+    </style>
+</head>
+<body class="text-slate-900 pb-20">
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-4xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div>
+                <h1 class="text-lg font-extrabold tracking-tight text-slate-800">Unit 5: Work, Energy, and Power</h1>
+                <p class="text-xs font-bold text-slate-500 uppercase tracking-widest text-balance">End of Unit Assessment</p>
+            </div>
+            <div id="timer-pill" class="flex items-center gap-3 bg-slate-900 px-4 py-2 rounded-full text-white shadow-lg shadow-slate-200 transition-all duration-500">
+                <span class="text-[10px] uppercase font-black text-slate-400">Time Left</span>
+                <span id="timer" class="timer-accent text-xl font-bold">30:00</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto mt-8 px-6">
+        
+        <!-- Grade Boundary Info -->
+        <div class="bg-indigo-50 border border-indigo-100 p-4 rounded-2xl mb-10 flex gap-4 items-start shadow-sm">
+            <div class="p-2 bg-indigo-600 rounded-lg text-white">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            </div>
+            <div>
+                <p class="text-indigo-900 text-sm leading-relaxed">
+                    <strong>Instructions:</strong> Show all relevant physics equations and calculation steps. Total Marks: 20. Take gravitational field strength g = 9.81 m s&sup1;⁻&sup2;.
+                </p>
+                <p class="text-indigo-800 text-[11px] mt-1 font-bold">
+                    Grade Boundaries: A* / IB 7 (&gt;75%) | A / IB 6 (65-75%) | B / IB 5 (55-65%) | C / IB 4 (45-55%) | D / IB 3 (35-45%) | E / IB 2 (15-35%) | U / IB 1 (&lt;15%)
+                </p>
+            </div>
+        </div>
+
+        <form id="exam-form" class="space-y-12">
+            
+            <!-- Question 1 -->
+            <div class="question-box bg-white border border-slate-200 p-8 rounded-3xl shadow-sm">
+                <div class="flex justify-between mb-4">
+                    <span class="text-xs font-black text-indigo-600 uppercase">Question 1</span>
+                    <span class="text-xs font-bold text-slate-400">4 Marks</span>
+                </div>
+                <h2 class="text-lg font-bold mb-4">Cable Car on a Mountain Slope</h2>
+                <div class="flex flex-col md:flex-row gap-6 mb-6">
+                    <div class="flex-1">
+                        <p class="text-slate-700 leading-relaxed text-sm">
+                            A cable car of total mass 1800 kg is pulled up a mountain incline at a constant speed of 4.5 m s⁻&sup1;. The cable exerts a tension force of 1.25 &times; 10⁴ N parallel to the slope, which is inclined at 15&deg; to the horizontal. Take g = 9.81 m s⁻&sup2;.
+                        </p>
+                    </div>
+                    <div class="flex-none flex justify-center">
+                        <svg class="physics-diagram" width="240" height="140" viewBox="0 0 240 140">
+                            <!-- Incline Ground -->
+                            <polygon points="20,120 220,66.4 220,120" fill="#f1f5f9" />
+                            <line x1="20" y1="120" x2="220" y2="66.4" stroke="#475569" stroke-width="2" />
+                            <line x1="20" y1="120" x2="220" y2="120" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3" />
+                            <!-- Angle Arc -->
+                            <path d="M 50 120 A 30 30 0 0 0 48.5 112" fill="none" stroke="#6366f1" stroke-width="1.5" />
+                            <text x="56" y="117" font-size="9" fill="#6366f1" font-weight="bold">15&deg;</text>
+                            <!-- Cable Car Block -->
+                            <g transform="translate(130, 90.5) rotate(-15)">
+                                <rect x="-18" y="-10" width="36" height="20" rx="2" fill="#1e293b" />
+                                <!-- Wheels -->
+                                <circle cx="-10" cy="-12" r="3" fill="#475569" />
+                                <circle cx="10" cy="-12" r="3" fill="#475569" />
+                                <!-- Tension Arrow -->
+                                <line x1="18" y1="0" x2="50" y2="0" stroke="#10b981" stroke-width="2" />
+                                <polygon points="46,-3 52,0 46,3" fill="#10b981" />
+                                <text x="53" y="10" font-size="8" fill="#10b981" font-weight="bold">T</text>
+                                <!-- Weight Arrow (straight down relative to screen) -->
+                                <g transform="rotate(15)">
+                                    <line x1="0" y1="0" x2="0" y2="35" stroke="#ef4444" stroke-width="1.5" />
+                                    <polygon points="-3,31 0,37 3,31" fill="#ef4444" />
+                                    <text x="5" y="32" font-size="8" fill="#ef4444" font-weight="bold">mg</text>
+                                </g>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <div>
+                        <p class="text-slate-700 mb-2 font-semibold text-sm">a) Calculate the component of the cable car’s weight acting down the slope. (1 mark)</p>
+                        <textarea id="ans-q1a" class="w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition-all" placeholder="Show weight component calculation..."></textarea>
+                        <div id="fb-q1a" class="solution-block mt-2 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm"></div>
+                    </div>
+                    <div>
+                        <p class="text-slate-700 mb-2 font-semibold text-sm">b) Determine the useful power supplied by the cable. (2 marks)</p>
+                        <textarea id="ans-q1b" class="w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition-all" placeholder="Show power calculations..."></textarea>
+                        <div id="fb-q1b" class="solution-block mt-2 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm"></div>
+                    </div>
+                    <div>
+                        <p class="text-slate-700 mb-2 font-semibold text-sm">c) Explain why the tension force is greater than the component of weight down the slope. (1 mark)</p>
+                        <textarea id="ans-q1c" class="w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition-all" placeholder="Write your physical explanation here..."></textarea>
+                        <div id="fb-q1c" class="solution-block mt-2 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="question-box bg-white border border-slate-200 p-8 rounded-3xl shadow-sm">
+                <div class="flex justify-between mb-4">
+                    <span class="text-xs font-black text-indigo-600 uppercase">Question 2</span>
+                    <span class="text-xs font-bold text-slate-400">4 Marks</span>
+                </div>
+                <h2 class="text-lg font-bold mb-4">Energy Conservation in a Skate Park</h2>
+                <div class="flex flex-col md:flex-row gap-6 mb-6">
+                    <div class="flex-1">
+                        <p class="text-slate-700 leading-relaxed text-sm">
+                            A skateboarder of mass 62 kg starts from rest at the top of a ramp 5.8 m above the ground. During the descent, 950 J of energy is dissipated due to friction. Take g = 9.81 m s⁻&sup2;.
+                        </p>
+                    </div>
+                    <div class="flex-none flex justify-center">
+                        <svg class="physics-diagram" width="240" height="140" viewBox="0 0 240 140">
+                            <!-- Ramp Curved Path -->
+                            <path d="M 40 20 Q 50 110 180 110" fill="none" stroke="#475569" stroke-width="3" />
+                            <!-- Ground base line -->
+                            <line x1="20" y1="110" x2="220" y2="110" stroke="#94a3b8" stroke-width="1.5" />
+                            <!-- Height lines -->
+                            <line x1="40" y1="20" x2="20" y2="20" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2 2" />
+                            <line x1="40" y1="110" x2="20" y2="110" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2 2" />
+                            <!-- Height dimension arrow -->
+                            <g fill="none" stroke="#6366f1" stroke-width="1">
+                                <path d="M 28 25 L 28 105" />
+                                <polygon points="28,20 25,26 31,26" fill="#6366f1" />
+                                <polygon points="28,110 25,104 31,104" fill="#6366f1" />
+                            </g>
+                            <text x="12" y="70" font-size="9" fill="#6366f1" font-weight="bold">5.8 m</text>
+                            <!-- Skateboarder simplified circle asset -->
+                            <circle cx="43" cy="21" r="5" fill="#1e293b" />
+                            <!-- Friction waves -->
+                            <path d="M 80 85 Q 85 80 90 85" fill="none" stroke="#f97316" stroke-width="1" />
+                            <path d="M 110 98 Q 115 93 120 98" fill="none" stroke="#f97316" stroke-width="1" />
+                            <text x="110" y="80" font-size="8" fill="#f97316" font-weight="bold">Friction (950 J)</text>
+                        </svg>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <div>
+                        <p class="text-slate-700 mb-2 font-semibold text-sm">a) Calculate the initial gravitational potential energy of the skateboarder. (1 mark)</p>
+                        <textarea id="ans-q2a" class="w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition-all" placeholder="Enter GPE formula and calculation..."></textarea>
+                        <div id="fb-q2a" class="solution-block mt-2 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm"></div>
+                    </div>
+                    <div>
+                        <p class="text-slate-700 mb-2 font-semibold text-sm">b) Determine the kinetic energy at the bottom of the ramp. (1 mark)</p>
+                        <textarea id="ans-q2b" class="w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition-all" placeholder="Enter energy transformation conservation steps..."></textarea>
+                        <div id="fb-q2b" class="solution-block mt-2 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm"></div>
+                    </div>
+                    <div>
+                        <p class="text-slate-700 mb-2 font-semibold text-sm">c) Calculate the speed of the skateboarder at the bottom of the ramp. (2 marks)</p>
+                        <textarea id="ans-q2c" class="w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition-all" placeholder="Show speed derivation step-by-step..."></textarea>
+                        <div id="fb-q2c" class="solution-block mt-2 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 3 -->
+            <div class="question-box bg-white border border-slate-200 p-8 rounded-3xl shadow-sm">
+                <div class="flex justify-between mb-4">
+                    <span class="text-xs font-black text-indigo-600 uppercase">Question 3</span>
+                    <span class="text-xs font-bold text-slate-400">4 Marks</span>
+                </div>
+                <h2 class="text-lg font-bold mb-4">Bungee Jumping and Conservation of Energy</h2>
+                <div class="flex flex-col md:flex-row gap-6 mb-6">
+                    <div class="flex-1">
+                        <p class="text-slate-700 leading-relaxed text-sm">
+                            A bungee jumper of mass 68 kg jumps from a platform 42 m above the ground. At 10 m above the ground, the jumper is moving at 12 m s⁻&sup1;, and the cord has extended by 6.0 m. Assume energy losses due to air resistance are negligible. Take g = 9.81 m s⁻&sup2;.
+                        </p>
+                    </div>
+                    <div class="flex-none flex justify-center">
+                        <svg class="physics-diagram" width="240" height="140" viewBox="0 0 240 140">
+                            <!-- Platform -->
+                            <rect x="10" y="15" width="40" height="4" fill="#475569" />
+                            <line x1="20" y1="15" x2="20" y2="120" stroke="#94a3b8" stroke-dasharray="3 3" />
+                            <!-- Height Reference markers -->
+                            <text x="180" y="25" font-size="8" fill="#475569">42 m Platform</text>
+                            <line x1="50" y1="17" x2="175" y2="17" stroke="#cbd5e1" stroke-width="0.5" stroke-dasharray="2 2" />
+                            
+                            <text x="180" y="90" font-size="8" fill="#6366f1">10 m Position</text>
+                            <line x1="50" y1="85" x2="175" y2="85" stroke="#cbd5e1" stroke-width="0.5" stroke-dasharray="2 2" />
+
+                            <line x1="10" y1="120" x2="220" y2="120" stroke="#475569" stroke-width="1.5" />
+                            <text x="180" y="132" font-size="8" fill="#475569">0 m Ground</text>
+
+                            <!-- Bungee cord coil design -->
+                            <path d="M 30 17 L 30 40 Q 25 45 35 50 Q 25 55 35 60 Q 25 65 35 70 Q 25 75 35 80 L 30 85" fill="none" stroke="#6366f1" stroke-width="1.5" />
+                            <circle cx="30" cy="85" r="4" fill="#1e293b" />
+                            <text x="38" y="88" font-size="8" fill="#1e293b" font-weight="bold">v = 12 m/s</text>
+                        </svg>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <div>
+                        <p class="text-slate-700 mb-2 font-semibold text-sm">a) Use conservation of energy to determine the elastic potential energy stored in the cord at this instant. (2 marks)</p>
+                        <textarea id="ans-q3a" class="w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition-all" placeholder="Show initial total energy, final active energy components and subtraction..."></textarea>
+                        <div id="fb-q3a" class="solution-block mt-2 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm"></div>
+                    </div>
+                    <div>
+                        <p class="text-slate-700 mb-2 font-semibold text-sm">b) Calculate the spring constant of the bungee. (2 marks)</p>
+                        <textarea id="ans-q3b" class="w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition-all" placeholder="Determine spring constant (k)..."></textarea>
+                        <div id="fb-q3b" class="solution-block mt-2 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 4 -->
+            <div class="question-box bg-white border border-slate-200 p-8 rounded-3xl shadow-sm">
+                <div class="flex justify-between mb-4">
+                    <span class="text-xs font-black text-indigo-600 uppercase">Question 4</span>
+                    <span class="text-xs font-bold text-slate-400">4 Marks</span>
+                </div>
+                <h2 class="text-lg font-bold mb-4">Pulling Equipment with a Force at an Angle</h2>
+                <div class="flex flex-col md:flex-row gap-6 mb-6">
+                    <div class="flex-1">
+                        <p class="text-slate-700 leading-relaxed text-sm">
+                            A stage technician pulls a lighting rig across a floor using a rope with tension 240 N acting at 32&deg; above the horizontal. The rig moves 11 m horizontally at constant speed.
+                        </p>
+                    </div>
+                    <div class="flex-none flex justify-center">
+                        <svg class="physics-diagram" width="240" height="140" viewBox="0 0 240 140">
+                            <!-- Horizontal Floor line -->
+                            <line x1="20" y1="110" x2="220" y2="110" stroke="#475569" stroke-width="1.5" />
+                            <!-- Rigid Square Block representing Lighting Rig -->
+                            <rect x="50" y="60" width="50" height="50" fill="#1e293b" rx="2" />
+                            <circle cx="58" cy="110" r="4" fill="#475569" />
+                            <circle cx="92" cy="110" r="4" fill="#475569" />
+                            <!-- Force Line -->
+                            <line x1="100" y1="85" x2="180" y2="35" stroke="#10b981" stroke-width="2.5" />
+                            <polygon points="175,32 182,34 178,39" fill="#10b981" />
+                            <!-- Horizontal reference at force anchor -->
+                            <line x1="100" y1="85" x2="160" y2="85" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3" />
+                            <!-- Angle indicator -->
+                            <path d="M 125 85 A 25 25 0 0 0 123 71" fill="none" stroke="#6366f1" stroke-width="1.5" />
+                            <text x="128" y="81" font-size="9" fill="#6366f1" font-weight="bold">32&deg;</text>
+                            <text x="180" y="50" font-size="10" fill="#10b981" font-weight="bold">T = 240 N</text>
+                            <text x="110" y="125" font-size="9" fill="#6366f1" font-weight="bold">Horizontal delta: 11 m</text>
+                        </svg>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <div>
+                        <p class="text-slate-700 mb-2 font-semibold text-sm">a) Calculate the horizontal component of the tension force. (1 mark)</p>
+                        <textarea id="ans-q4a" class="w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition-all" placeholder="Enter trigonometric component calculation..."></textarea>
+                        <div id="fb-q4a" class="solution-block mt-2 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm"></div>
+                    </div>
+                    <div>
+                        <p class="text-slate-700 mb-2 font-semibold text-sm">b) Determine the work done by the tension force on the rig. (2 marks)</p>
+                        <textarea id="ans-q4b" class="w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition-all" placeholder="Calculate Work using derived force component..."></textarea>
+                        <div id="fb-q4b" class="solution-block mt-2 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm"></div>
+                    </div>
+                    <div>
+                        <p class="text-slate-700 mb-2 font-semibold text-sm">c) Explain why the vertical component of the force does not increase the kinetic energy of the rig. (1 mark)</p>
+                        <textarea id="ans-q4c" class="w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition-all" placeholder="Explain using vertical displacement..."></textarea>
+                        <div id="fb-q4c" class="solution-block mt-2 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 5 -->
+            <div class="question-box bg-white border border-slate-200 p-8 rounded-3xl shadow-sm">
+                <div class="flex justify-between mb-4">
+                    <span class="text-xs font-black text-indigo-600 uppercase">Question 5</span>
+                    <span class="text-xs font-bold text-slate-400">4 Marks</span>
+                </div>
+                <h2 class="text-lg font-bold mb-4">Efficiency and Power in Electric Vehicles</h2>
+                <div class="flex flex-col md:flex-row gap-6 mb-6">
+                    <div class="flex-1">
+                        <p class="text-slate-700 leading-relaxed text-sm">
+                            An electric vehicle with a mass of 1400 kg travels at a constant speed of 22 m s⁻&sup1; along a horizontal road. The motor provides a driving force of 850 N. The motor operates with an efficiency of 82%.
+                        </p>
+                    </div>
+                    <div class="flex-none flex justify-center">
+                        <svg class="physics-diagram" width="240" height="140" viewBox="0 0 240 140">
+                            <!-- Ground line -->
+                            <line x1="20" y1="110" x2="220" y2="110" stroke="#94a3b8" stroke-width="1.5" />
+                            <!-- Simplified Electric Car body shape -->
+                            <path d="M 60 110 L 60 85 L 80 85 L 100 65 L 160 65 L 180 85 L 195 85 L 195 110 Z" fill="#1e293b" />
+                            <circle cx="85" cy="110" r="10" fill="#475569" />
+                            <circle cx="165" cy="110" r="10" fill="#475569" />
+                            <circle cx="85" cy="110" r="4" fill="#cbd5e1" />
+                            <circle cx="165" cy="110" r="4" fill="#cbd5e1" />
+                            <!-- Active Driving Vector Arrow -->
+                            <line x1="195" y1="95" x2="230" y2="95" stroke="#10b981" stroke-width="2.5" />
+                            <polygon points="225,92 231,95 225,98" fill="#10b981" />
+                            <text x="180" y="55" font-size="9" fill="#10b981" font-weight="bold">F_drive = 850 N</text>
+                            <text x="40" y="50" font-size="9" fill="#6366f1" font-weight="bold">v = 22 m/s</text>
+                        </svg>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <div>
+                        <p class="text-slate-700 mb-2 font-semibold text-sm">a) Calculate the useful power output of the motor. (2 marks)</p>
+                        <textarea id="ans-q5a" class="w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition-all" placeholder="Calculate useful power..."></textarea>
+                        <div id="fb-q5a" class="solution-block mt-2 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm"></div>
+                    </div>
+                    <div>
+                        <p class="text-slate-700 mb-2 font-semibold text-sm">b) Determine the total input power to the motor. (1 mark)</p>
+                        <textarea id="ans-q5b" class="w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition-all" placeholder="Apply efficiency to find total input..."></textarea>
+                        <div id="fb-q5b" class="solution-block mt-2 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm"></div>
+                    </div>
+                    <div>
+                        <p class="text-slate-700 mb-2 font-semibold text-sm">c) Explain one reason why the efficiency of the motor is less than 100%. (1 mark)</p>
+                        <textarea id="ans-q5c" class="w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition-all" placeholder="Discuss energy dissipation mechanisms..."></textarea>
+                        <div id="fb-q5c" class="solution-block mt-2 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="button" id="submit-btn" class="w-full py-6 bg-slate-900 text-white rounded-2xl font-bold text-lg hover:bg-black transition-all shadow-xl shadow-slate-200 active:scale-[0.98]">
+                Finalize and Submit Assessment
+            </button>
+        </form>
+
+        <!-- Official Results Section -->
+        <div id="results-card" class="hidden mt-20 p-10 bg-white border-2 border-slate-900 rounded-[2.5rem] shadow-2xl transition-all scale-95 opacity-0">
+            <h2 class="text-4xl font-black mb-8 text-center tracking-tighter italic uppercase text-slate-800">Final Marksheet</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                <div class="p-6 bg-slate-50 rounded-3xl border border-slate-100 text-center">
+                    <div class="text-xs font-black text-slate-400 uppercase mb-2">Marks Awarded</div>
+                    <div id="score-raw" class="text-5xl font-black">0/20</div>
+                </div>
+                <div class="p-6 bg-slate-50 rounded-3xl border border-slate-100 text-center">
+                    <div class="text-xs font-black text-slate-400 uppercase mb-2 text-balance">Success Rate</div>
+                    <div id="score-perc" class="text-5xl font-black text-indigo-600">0%</div>
+                </div>
+                <div class="p-6 bg-slate-900 rounded-3xl text-center text-white">
+                    <div class="text-xs font-black text-slate-400 uppercase mb-2">Awarded Grade</div>
+                    <div id="score-grade" class="text-4xl font-black">U</div>
+                </div>
+            </div>
+            <div id="grade-comment" class="p-6 bg-indigo-50 rounded-3xl text-indigo-900 font-bold italic text-center"></div>
+        </div>
+
+    </main>
+
+    <script>
+        // --- Timer Logic ---
+        let timeInSeconds = 30 * 60;
+        const timerEl = document.getElementById('timer');
+        const timerPill = document.getElementById('timer-pill');
+        
+        const timerInterval = setInterval(() => {
+            const mins = Math.floor(timeInSeconds / 60);
+            const secs = timeInSeconds % 60;
+            timerEl.innerText = `${mins}:${secs.toString().padStart(2, '0')}`;
+            if (timeInSeconds <= 300) {
+                timerPill.classList.replace('bg-slate-900', 'bg-red-600');
+                timerPill.classList.add('animate-pulse');
+            }
+            if (timeInSeconds <= 0) {
+                clearInterval(timerInterval);
+                submitExam();
+            }
+            timeInSeconds--;
+        }, 1000);
+
+        // --- Sophisticated Keyword-Based Marking Logic ---
+        const markingScheme = [
+            // Q1
+            { 
+                id: 'ans-q1a', 
+                fb: 'fb-q1a', 
+                marks: 1, 
+                keywords: [['4570', '4571', '4.57', '4560', '4565']], 
+                sol: "<b>Solution:</b><br>Component of weight down the slope = m g sin(&theta;)<br>W_down = 1800 &times; 9.81 &times; sin(15&deg;) = 17658 &times; 0.2588 = <b>4570 N</b> (or 4.57 kN)." 
+            },
+            { 
+                id: 'ans-q1b', 
+                fb: 'fb-q1b', 
+                marks: 2, 
+                keywords: [['56250', '56.3', '56.25', '56300', '5.6 &times; 10', '5.6x10', '5.63 &times; 10', '5.63x10']], 
+                sol: "<b>Solution:</b><br>Useful Power supplied by the cable = Tension &times; Constant speed (P = F &times; v)<br>P = 1.25 &times; 10⁴ N &times; 4.5 m s⁻&sup1; = <b>56250 W</b> (or 56.25 kW)." 
+            },
+            { 
+                id: 'ans-q1c', 
+                fb: 'fb-q1c', 
+                marks: 1, 
+                keywords: [['friction', 'drag', 'resistance', 'air resistance', 'losses', 'dissipat']], 
+                sol: "<b>Solution:</b><br>The cable car moves at a constant speed, meaning there is zero acceleration and forces along the incline are in equilibrium. Therefore, the tension force must balance both the component of the weight down the slope AND the oppositional resistive forces (such as friction or air resistance) acting down the slope." 
+            },
+            // Q2
+            { 
+                id: 'ans-q2a', 
+                fb: 'fb-q2a', 
+                marks: 1, 
+                keywords: [['3528', '3527', '3530', '3.53']], 
+                sol: "<b>Solution:</b><br>Initial GPE = m g h<br>GPE = 62 &times; 9.81 &times; 5.8 = <b>3528 J</b> (or 3.53 kJ)." 
+            },
+            { 
+                id: 'ans-q2b', 
+                fb: 'fb-q2b', 
+                marks: 1, 
+                keywords: [['2578', '2577', '2580', '2.58']], 
+                sol: "<b>Solution:</b><br>Kinetic Energy at bottom = Initial GPE - Dissipated Thermal Energy (conservation of energy)<br>KE = 3528 J - 950 J = <b>2578 J</b> (or 2.58 kJ)." 
+            },
+            { 
+                id: 'ans-q2c', 
+                fb: 'fb-q2c', 
+                marks: 2, 
+                keywords: [['9.12', '9.1', '9.13', 'sqrt']], 
+                sol: "<b>Solution:</b><br>KE = 1/2 m v&sup2; &rArr; v = &radic;(2KE / m)<br>v = &radic;(2 &times; 2577.68 / 62) = &radic;(83.15) = <b>9.12 m s⁻&sup1;</b>." 
+            },
+            // Q3
+            { 
+                id: 'ans-q3a', 
+                fb: 'fb-q3a', 
+                marks: 2, 
+                keywords: [['16450', '16451', '16.45', '1.65 &times; 10', '1.65x10', '16430', '16.43']], 
+                sol: "<b>Solution:</b><br>Total Initial Energy (at platform) = m g h_top = 68 &times; 9.81 &times; 42 = 28017.4 J.<br>At 10 m: Total Energy = GPE_10m + KE_10m + EPE<br>GPE_10m = 68 &times; 9.81 &times; 10 = 6670.8 J.<br>KE_10m = 1/2 &times; 68 &times; 12&sup2; = 4896 J.<br>EPE = 28017.4 - (6670.8 + 4896) = <b>16450.6 J</b> (or &approx; 16.5 kJ)." 
+            },
+            { 
+                id: 'ans-q3b', 
+                fb: 'fb-q3b', 
+                marks: 2, 
+                keywords: [['914', '913', '912', '911', '915']], 
+                sol: "<b>Solution:</b><br>EPE = 1/2 k x&sup2;<br>16450.6 J = 1/2 &times; k &times; (6.0 m)&sup2; &rArr; 16450.6 = 18 k<br>k = 16450.6 / 18 &approx; <b>914 N m⁻&sup1;</b>." 
+            },
+            // Q4
+            { 
+                id: 'ans-q4a', 
+                fb: 'fb-q4a', 
+                marks: 1, 
+                keywords: [['203', '204', '203.5']], 
+                sol: "<b>Solution:</b><br>Horizontal Component of Tension = T cos(&theta;)<br>T_x = 240 &times; cos(32&deg;) = 240 &times; 0.8480 = <b>203.5 N</b>." 
+            },
+            { 
+                id: 'ans-q4b', 
+                fb: 'fb-q4b', 
+                marks: 2, 
+                keywords: [['2238', '2239', '2240', '2.24']], 
+                sol: "<b>Solution:</b><br>Work Done = T_x &times; horizontal distance (or F d cos&theta;)<br>W = 203.53 N &times; 11 m = <b>2239 J</b> (or 2.24 kJ)." 
+            },
+            { 
+                id: 'ans-q4c', 
+                fb: 'fb-q4c', 
+                marks: 1, 
+                keywords: [['perpendicular', '90', 'no displacement', 'no distance', 'vertical displacement is zero', 'no movement vertically']], 
+                sol: "<b>Solution:</b><br>The vertical component of the tension acts perpendicular (90&deg;) to the direction of motion. Since there is zero vertical displacement, the work done by the vertical component is exactly zero (W = F_y &times; d_y = 0 J), meaning it cannot transfer any energy to kinetic energy." 
+            },
+            // Q5
+            { 
+                id: 'ans-q5a', 
+                fb: 'fb-q5a', 
+                marks: 2, 
+                keywords: [['18700', '18.7', '18700 W', '18.7 kW']], 
+                sol: "<b>Solution:</b><br>Useful Power Output = Driving Force &times; Speed (P = F &times; v)<br>P_out = 850 N &times; 22 m s⁻&sup1; = <b>18700 W</b> (or 18.7 kW)." 
+            },
+            { 
+                id: 'ans-q5b', 
+                fb: 'fb-q5b', 
+                marks: 1, 
+                keywords: [['22800', '22805', '22.8', '22804']], 
+                sol: "<b>Solution:</b><br>Efficiency (&eta;) = Useful Power / Input Power &rArr; P_in = P_out / &eta;<br>P_in = 18700 / 0.82 &approx; <b>22805 W</b> (or 22.8 kW)." 
+            },
+            { 
+                id: 'ans-q5c', 
+                fb: 'fb-q5c', 
+                marks: 1, 
+                keywords: [['heat', 'thermal', 'friction', 'resistance', 'sound', 'dissipat', 'loss']], 
+                sol: "<b>Solution:</b><br>The motor experiences energy losses, primarily through thermal energy (heat) dissipated due to electrical resistance within the motor windings (Joule heating) and friction/drag in the mechanical drive systems (bearings, transmission gears)." 
+            }
+        ];
+
+        function calculateGrade(perc) {
+            if (perc < 15) return { g: "Grade U / IB Grade 1", c: "Focus on basic scalar vs vector definitions and GPE/KE conversion formulas." };
+            if (perc < 35) return { g: "Grade E / IB Grade 2", c: "Fundamental knowledge demonstrated. Focus on step-by-step energy bookkeeping." };
+            if (perc < 45) return { g: "Grade D / IB Grade 3", c: "Stable progression. Practice multi-step bungee jumper calculations." };
+            if (perc < 55) return { g: "Grade C / IB Grade 4", c: "Good competency. Ensure you justify why certain force components do no work." };
+            if (perc < 65) return { g: "Grade B / IB Grade 5", c: "Strong technical skill. Try using more strict scientific descriptions (e.g. dissipative heat losses)." };
+            if (perc < 75) return { g: "Grade A / IB Grade 6", c: "Excellent work! High calculation accuracy and robust physical explanations." };
+            return { g: "Grade A* / IB Grade 7", c: "Exceptional mastery. Superior conceptual precision across all energy domains." };
+        }
+
+        function submitExam() {
+            clearInterval(timerInterval);
+            document.body.classList.add('submitted');
+            let totalMarks = 0;
+
+            markingScheme.forEach(item => {
+                const answer = document.getElementById(item.id).value.toLowerCase();
+                const feedbackEl = document.getElementById(item.fb);
+                let earned = 0;
+                if (answer.trim().length > 1) {
+                    item.keywords.forEach(group => {
+                        if (group.some(kw => answer.includes(kw))) {
+                            earned = item.marks;
+                        }
+                    });
+                }
+                totalMarks += earned;
+                feedbackEl.innerHTML = `<p class="font-bold text-slate-800 mb-1">Mark: ${earned}/${item.marks}</p>${item.sol}`;
+                feedbackEl.classList.add(earned === item.marks ? 'border-green-200' : 'border-slate-200');
+            });
+
+            const perc = Math.round((totalMarks / 20) * 100);
+            const gradeData = calculateGrade(perc);
+            document.getElementById('score-raw').innerText = `${totalMarks}/20`;
+            document.getElementById('score-perc').innerText = `${perc}%`;
+            document.getElementById('score-grade').innerText = gradeData.g;
+            document.getElementById('grade-comment').innerText = gradeData.c;
+            const results = document.getElementById('results-card');
+            results.classList.remove('hidden');
+            setTimeout(() => {
+                results.classList.remove('scale-95', 'opacity-0');
+                results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 100);
+            document.querySelectorAll('textarea').forEach(el => el.disabled = true);
+            document.getElementById('submit-btn').classList.add('hidden');
+        }
+
+        document.getElementById('submit-btn').addEventListener('click', submitExam);
+    </script>
+</body>
+</html>
